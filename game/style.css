@@ -1,0 +1,106 @@
+/* The Lantern Keeper — look and layout only. All colours and spacing live here. */
+:root {
+  --ink: #f3ead2;
+  --ink-dim: #c9bd9c;
+  --panel: #1d2b22;
+  --panel-edge: #3d5a44;
+  --gold: #ffc95e;
+  --gold-deep: #e8a33d;
+  --leaf: #7fb069;
+  --night: #0e1a13;
+  --focus: #ffe9a8;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--night); }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+#app { width: min(1020px, 100vw); padding: 8px 14px 12px; }
+#topbar {
+  display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  border-bottom: 2px solid var(--panel-edge); padding-bottom: 8px; margin-bottom: 10px;
+}
+#topbar h1 { font-size: 26px; margin: 0; letter-spacing: 0.5px; color: var(--gold); }
+#topbar h1 span { font-size: 17px; color: var(--ink-dim); font-style: italic; }
+#lanternCount { font-size: 16px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 20px; padding: 4px 12px; }
+#topButtons { margin-left: auto; display: flex; gap: 8px; }
+#topButtons button {
+  font-family: inherit; font-size: 14px; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 8px;
+  padding: 6px 12px; cursor: pointer;
+}
+#topButtons button:hover, #topButtons button:focus-visible { border-color: var(--gold); outline: 2px solid var(--focus); outline-offset: 1px; }
+#sceneWrap { position: relative; }
+#scene {
+  display: block; width: 100%; height: auto; aspect-ratio: 1280 / 560;
+  background: linear-gradient(#1a2f26, #0e1a13);
+  border: 2px solid var(--panel-edge); border-radius: 12px;
+}
+#sceneName {
+  position: absolute; top: 12px; left: 14px; font-size: 18px; font-style: italic;
+  color: var(--ink); text-shadow: 0 1px 4px #000; pointer-events: none;
+}
+#hint {
+  position: absolute; top: 12px; right: 14px; max-width: 55%; text-align: right; font-size: 14px; color: var(--ink-dim);
+  text-shadow: 0 1px 3px #000; pointer-events: none; font-style: italic;
+}
+.hotspot { cursor: pointer; }
+.hotspot:focus { outline: none; }
+.hotspot:focus-visible .hot-ring { stroke: var(--focus); stroke-width: 4; }
+.hotspot:hover .hot-ring, .hotspot:focus-visible .hot-ring { stroke: var(--gold); }
+.hotspot:hover .hot-label, .hotspot:focus-visible .hot-label { opacity: 1; }
+.hot-ring {
+  fill: rgba(255, 201, 94, 0.08); stroke: var(--gold); stroke-width: 2;
+  stroke-dasharray: 7 5; animation: pulse 2.2s ease-in-out infinite;
+}
+.hot-label {
+  font-family: Georgia, serif; font-size: 19px; fill: #fff8e0; opacity: 0.92;
+  paint-order: stroke; stroke: #14231a; stroke-width: 4px; text-anchor: middle;
+}
+.hot-dot { fill: var(--gold); animation: pulse 2.2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+.firefly { fill: #ffe98a; animation: drift 5s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateY(0); opacity: 0.5; } to { transform: translateY(-14px); opacity: 1; } }
+.flame { animation: flicker 0.9s ease-in-out infinite alternate; transform-origin: center; transform-box: fill-box; }
+@keyframes flicker { from { opacity: 0.75; transform: scale(0.94); } to { opacity: 1; transform: scale(1.06); } }
+#dialog {
+  margin-top: 10px; min-height: 86px; background: var(--panel);
+  border: 1px solid var(--panel-edge); border-radius: 12px; padding: 10px 16px 8px;
+  cursor: pointer; position: relative;
+}
+#speaker { color: var(--gold); font-weight: bold; font-size: 15px; letter-spacing: 0.5px; }
+#dialogText { margin: 4px 0 0; font-size: 19px; line-height: 1.45; min-height: 52px; }
+#dialogNext { position: absolute; right: 14px; bottom: 6px; font-size: 13px; color: var(--ink-dim); }
+#inventoryBar {
+  margin-top: 10px; display: flex; align-items: center; gap: 12px;
+  background: #152019; border: 1px solid var(--panel-edge); border-radius: 12px; padding: 8px 12px;
+}
+#inventoryLabel { font-size: 15px; color: var(--ink-dim); font-style: italic; }
+#inventory { display: flex; gap: 10px; flex: 1; min-height: 56px; }
+.inv-slot {
+  width: 64px; height: 56px; border: 2px solid var(--panel-edge); border-radius: 10px;
+  background: #0e1a13; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; padding: 2px;
+}
+.inv-slot:hover, .inv-slot:focus-visible { border-color: var(--gold); outline: 2px solid var(--focus); outline-offset: 1px; }
+.inv-slot.selected { border-color: var(--gold); background: #3a2f14; box-shadow: 0 0 0 2px var(--gold-deep); }
+.inv-slot svg { width: 30px; height: 30px; }
+.inv-slot span { font-size: 11px; color: var(--ink); text-align: center; line-height: 1.1; }
+.inv-empty { color: var(--ink-dim); font-style: italic; align-self: center; }
+#selectedHint { font-size: 14px; color: var(--ink-dim); min-width: 170px; text-align: right; }
+#foot { margin-top: 8px; font-size: 13px; color: var(--ink-dim); text-align: center; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#winOverlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(14, 26, 19, 0.82); border-radius: 12px; text-align: center; padding: 20px;
+}
+#winOverlay h2 { color: var(--gold); font-size: 34px; margin: 0 0 8px; }
+#winOverlay p { font-size: 19px; max-width: 640px; line-height: 1.5; }
+#winOverlay button {
+  font-family: inherit; font-size: 17px; color: #1d2b22; background: var(--gold);
+  border: none; border-radius: 10px; padding: 10px 22px; cursor: pointer; margin-top: 8px;
+}
